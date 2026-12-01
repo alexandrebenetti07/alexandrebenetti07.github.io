@@ -223,9 +223,7 @@ body.editing [contenteditable]:hover{outline-color:#9aa1ad}
 body.editing [contenteditable]:focus{outline:2px solid var(--accent-2)}
 body.editing .sheet td.x{cursor:pointer}
 body.editing .sheet td.x:hover{background:var(--accent-soft)}
-body.editing .sheet td.rl .rd:empty{display:block}
-body.editing .sheet td.rl .rd:empty::before{content:"Documents associés (rapport, captures…)";color:#999;font-style:italic;font-weight:400}
-body.editing .sheet td.pe:empty::before{content:"JJ/MM/AA";color:#999}
+body.editing .sheet td.rl .rd:empty{display:block;min-height:1em}
 
 /* ---------- impression ---------- */
 @page{margin:12mm}
@@ -323,9 +321,9 @@ body.editing .sheet td.pe:empty::before{content:"JJ/MM/AA";color:#999}
       <span class="tag">Certifications · EF3</span>
       <h3>Parcours complémentaire</h3>
       <ul>
-        <li>MOOC ANSSI SecNumacadémie : bases de la cybersécurité <span class="todo">attestation à ajouter</span></li>
-        <li>MOOC du club EBIOS : méthode EBIOS Risk Manager <span class="todo">attestation à ajouter</span></li>
-        <li>MOOC CNIL : l'atelier RGPD <span class="todo">attestation à ajouter</span></li>
+        <li>MOOC ANSSI SecNumacadémie : bases de la cybersécurité</li>
+        <li>MOOC du club EBIOS : méthode EBIOS Risk Manager</li>
+        <li>MOOC CNIL : l'atelier RGPD</li>
       </ul>
     </div>
   </div>
@@ -408,7 +406,6 @@ body.editing .sheet td.pe:empty::before{content:"JJ/MM/AA";color:#999}
   </div>
   <div class="after">
     <button id="addrow" type="button" class="btn s" hidden style="margin-top:14px">+ Ajouter une réalisation</button>
-    <p class="note edit-only"><span class="todo">Complète ton numéro de candidat, les périodes et les documents de chaque réalisation : ouvre la page avec #edition à la fin de l'adresse</span></p>
   </div>
 </div></section>
 
@@ -441,7 +438,6 @@ body.editing .sheet td.pe:empty::before{content:"JJ/MM/AA";color:#999}
       <div class="chips"><span class="chip">Packet Tracer</span><span class="chip">VLAN</span><span class="chip b">B1.1</span><span class="chip b">B1.5</span></div>
     </div>
   </div>
-  <p class="note edit-only"><span class="todo">Ajoute sur chaque carte le lien vers ta procédure et tes captures</span></p>
 </div></section>
 
 <!-- VEILLE -->
@@ -501,11 +497,9 @@ body.editing .sheet td.pe:empty::before{content:"JJ/MM/AA";color:#999}
 
   <div class="grid two" style="margin-top:16px">
     <div class="card why"><span class="tag">Lien avec mon alternance</span><h3>Pourquoi ce sujet me concerne</h3>
-      <p>Une mairie compte de nombreux agents qui reçoivent des e-mails chaque jour : un seul identifiant volé peut ouvrir l'accès au réseau. En support utilisateur, savoir reconnaître un message piégé et expliquer les bons réflexes aux agents fait partie de la sécurité du parc.</p>
-      <p class="edit-only"><span class="todo">Ajoute ici un exemple vécu à la DSITN (sans détail confidentiel), si tu en as un</span></p></div>
+      <p>Une mairie compte de nombreux agents qui reçoivent des e-mails chaque jour : un seul identifiant volé peut ouvrir l'accès au réseau. En support utilisateur, savoir reconnaître un message piégé et expliquer les bons réflexes aux agents fait partie de la sécurité du parc.</p></div>
     <div class="card"><span class="tag">Méthode et veille juridique</span><h3>Comment je fais ma veille</h3>
-      <p>Sources : Cybermalveillance.gouv.fr, ANSSI et CERT-FR, CNIL. Veille juridique : RGPD et rôle de contrôle de la CNIL sur les données personnelles.</p>
-      <p class="edit-only"><span class="todo">Outils : agrégateur RSS, alertes, newsletters…</span></p></div>
+      <p>Sources : Cybermalveillance.gouv.fr, ANSSI et CERT-FR, CNIL. Veille juridique : RGPD et rôle de contrôle de la CNIL sur les données personnelles.</p></div>
   </div>
 </div></section>
 
