@@ -1491,8 +1491,6 @@ buildCards();
     let n=0;document.querySelectorAll("#reals .rcard").forEach(c=>{const ok=f==="all"||(" "+c.dataset.c+" ").includes(" "+f+" ");c.hidden=!ok;if(ok)n++;});
     document.querySelectorAll("#reals .grid").forEach(g=>{const vis=[...g.children].some(c=>!c.hidden);g.hidden=!vis;const h=g.previousElementSibling;if(h&&h.matches("h3"))h.hidden=!vis;});
     cnt.textContent=f==="all"?n+" réalisations":n?n+" réalisation"+(n>1?"s":"")+" · "+COMP[+f]:"Aucune réalisation pour l'instant · "+COMP[+f];}
-  bar.querySelectorAll("button[data-f]").forEach(b=>{if(b.dataset.f==="all")return;const n=document.querySelectorAll('#reals .rcard').length&&[...document.querySelectorAll('#reals .rcard')].filter(c=>(" "+c.dataset.c+" ").includes(" "+b.dataset.f+" ")).length;
-    if(!n){b.disabled=true;b.title="Aucune réalisation pour l'instant";b.insertAdjacentHTML("beforeend",'<small>à venir</small>');}});
   bar.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.disabled)apply(b.dataset.f);});
   apply("all");
 })();
@@ -1685,7 +1683,7 @@ if(FX)try{
       whoami:()=>["Alexandre Benetti","Étudiant en BTS SIO option SISR à H3 Hitema,","en alternance à la DSITN de la Ville de Nanterre."],
       parcours:()=>[...document.querySelectorAll("#parcours .card")].map(c=>"  "+(c.querySelector(".tag")?.textContent||"").padEnd(26)+" "+(c.querySelector("h3")?.textContent||"")),
       ls:()=>realRows().map((tr,k)=>"  R"+(k+1)+(k<9?"  ":" ")+tr.querySelector(".rt").textContent),
-      competences:()=>COMP.map((c,k)=>{const n=realRows().filter(tr=>tr.querySelectorAll("td.x")[k].classList.contains("on")).length;return "  B1."+(k+1)+"  "+(n?String(n).padStart(2)+" réal. ":"à venir  ")+" "+c;}),
+      competences:()=>COMP.map((c,k)=>{const n=realRows().filter(tr=>tr.querySelectorAll("td.x")[k].classList.contains("on")).length;return "  B1."+(k+1)+"  "+(String(n).padStart(2)+" réal. ")+" "+c;}),
       veille:()=>[...document.querySelectorAll("#veille .feed li")].map(li=>"  "+(li.querySelector(".when")?.textContent||"")+" · "+(li.querySelector("h3")?.textContent||"")),
       cv:()=>{const h=cvLink();if(h)window.open(h,"_blank","noopener");return [h?"Ouverture du CV…":"CV introuvable."];},
       contact:()=>["E-mail : alexandrebenetti160507@gmail.com","GitHub : github.com/alexandrebenetti07","(tape « mail » pour écrire)"],
