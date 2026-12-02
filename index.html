@@ -665,6 +665,56 @@ footer .wrap{align-items:center;gap:16px 32px}
 @media (min-width:1001px){.contact{grid-template-columns:repeat(4,minmax(0,1fr))}.contact>:last-child{grid-column:auto!important}}
 .fact b{background:linear-gradient(120deg,#1D3A8A 0%,#2F6FE0 55%,#1A9CB8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media (max-width:900px){header.top nav.menu{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:28px}}
+
+/* ---------- schémas de principe ---------- */
+.schema{margin:28px 0 0;padding:22px 22px 14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#FBFCFF,#F5F7FC)}
+.schema svg{display:block;width:100%;height:auto;max-height:260px}
+.schema .bx{fill:#fff;stroke:#CBD4E8;stroke-width:1.4}
+.schema .ba{fill:var(--accent);stroke:var(--accent)}
+.schema .bs{fill:var(--soft);stroke:#B9C8EE;stroke-width:1.2}
+.schema .ln{fill:none;stroke:#8FA3CF;stroke-width:1.6}
+.schema .dash{stroke-dasharray:5 5}
+
+.schema text{text-anchor:middle;font-family:var(--body)}
+.schema .t1{font-size:14px;font-weight:700;fill:var(--ink)}
+.schema .t2{font-size:11.5px;fill:var(--muted)}
+.schema .ti{fill:#fff}
+.schema .t2.ti{fill:#C9D6FF}
+.schema figcaption{margin-top:10px;font:500 11.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+html.fx .tpanel:not([hidden]) .schema .ln{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1.2s cubic-bezier(.2,.7,.2,1) .15s forwards}
+html.fx .tpanel:not([hidden]) .schema .ln.dash{stroke-dasharray:5 5;stroke-dashoffset:0;animation:none}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* ---------- filtres des réalisations ---------- */
+.rfilter{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 6px;position:sticky;top:70px;z-index:5;padding:10px 0;background:linear-gradient(var(--bg) 70%,transparent)}
+main>section:nth-of-type(even) .rfilter{background:linear-gradient(#F3F2EE 70%,transparent)}
+.rfilter button{font:600 13px/1 var(--body);padding:9px 14px;border:1px solid var(--line2);border-radius:999px;background:var(--paper);color:var(--ink2);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.rfilter button:hover{border-color:var(--ink)}
+.rfilter button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rcount{margin-left:8px;font:500 12.5px/1.3 var(--mono);color:var(--muted)}
+#reals .grid[hidden],#reals h3[hidden],#reals .rcard[hidden]{display:none!important}
+/* ---------- lexique repliable ---------- */
+details.lx-cat{border-top:1px solid var(--line)}
+details.lx-cat:last-of-type{border-bottom:1px solid var(--line)}
+details.lx-cat>summary{list-style:none;display:flex;align-items:center;gap:14px;cursor:pointer;padding:18px 0}
+details.lx-cat>summary::-webkit-details-marker{display:none}
+details.lx-cat>summary h3.sub-h{margin:0}
+details.lx-cat>summary::after{content:"";width:10px;height:10px;margin-left:auto;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);transition:transform .25s}
+details.lx-cat[open]>summary::after{transform:rotate(-135deg)}
+.lx-n{font:500 12px/1 var(--mono);color:var(--muted)}
+details.lx-cat>.lx-grid{padding-bottom:22px}
+@media print{details.lx-cat>.lx-grid{display:grid!important}.rfilter{display:none}}
+
+/* retouches des juges (2 déc., 2e tour) */
+section.dark .tab.on,.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.shead::before{-webkit-text-stroke:1.5px rgba(29,58,138,.08)}
+.rcard h3{min-height:2.5em}
+.rcard .rlink{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-weight:600;font-size:13.5px;color:var(--accent);text-decoration:none}
+.rcard .rlink:hover{text-decoration:underline;text-underline-offset:3px}
+.rfilter button{min-height:40px}
+.rfilter button:disabled{opacity:.55;cursor:not-allowed;border-style:dashed}
+.rfilter button small{font:500 10.5px/1 var(--mono);margin-left:6px;color:inherit;opacity:.8}
+@media (max-width:700px){.schema{overflow-x:auto;padding:14px}.schema svg{min-width:640px}.schema figcaption::after{content:" · faire glisser →"}}
+@media (max-width:900px){.head{padding-top:12px}}
 </style>
 </head>
 <body>
@@ -930,28 +980,29 @@ Portfolio : <a href="https://alexandrebenetti07.github.io">https://alexandrebene
     <p class="goal">Mettre en place un contrôleur de domaine Windows Server : unités d'organisation, utilisateurs, groupes et stratégies de groupe.</p>
     <div class="tcols"><div><h4>Environnement</h4><p>Windows Server avec les rôles AD DS et DNS. Organisation des comptes en unités d'organisation, puis application de stratégies de groupe (GPO).</p></div>
       <div><h4>Outils</h4><div class="chips"><span class="chip">Windows Server</span><span class="chip">AD DS</span><span class="chip">DNS</span><span class="chip">GPO</span></div>
-        <h4 style="margin-top:22px">Compétences</h4><div class="chips"><span class="chip b">B1.1 · Gérer le patrimoine informatique</span><span class="chip b">B1.5 · Mettre à disposition un service</span></div></div></div></div>
+        <h4 style="margin-top:22px">Compétences</h4><div class="chips"><span class="chip b">B1.1 · Gérer le patrimoine informatique</span><span class="chip b">B1.5 · Mettre à disposition un service</span></div></div></div><figure class="schema"><svg viewBox="0 0 760 250" role="img" aria-label="domaine Active Directory"><defs><marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8FA3CF"/></marker></defs><rect class="ba" x="270" y="14" width="220" height="50" rx="10"/><text class="t1 ti" x="380" y="33">Contrôleur de domaine</text><text class="t2 ti" x="380" y="50">Windows Server · AD DS + DNS</text><path class="ln" d="M380 64V96M110 96H650M110 96V118M380 96V118M650 96V118"/><rect class="bx" x="20" y="118" width="180" height="46" rx="10"/><text class="t1" x="110" y="135">UO Utilisateurs</text><text class="t2" x="110" y="152">comptes des agents</text><rect class="bx" x="290" y="118" width="180" height="46" rx="10"/><text class="t1" x="380" y="135">UO Groupes</text><text class="t2" x="380" y="152">droits par service</text><rect class="bx" x="560" y="118" width="180" height="46" rx="10"/><text class="t1" x="650" y="135">UO Ordinateurs</text><text class="t2" x="650" y="152">postes du domaine</text><path class="ln dash" d="M110 164V180M650 164V180M110 180H650M380 164V196"/><rect class="bs" x="300" y="196" width="160" height="42" rx="10"/><text class="t1" x="380" y="211">GPO</text><text class="t2" x="380" y="228">règles appliquées</text></svg><figcaption>Schéma de principe · domaine Active Directory</figcaption></figure></div>
   <div class="tpanel" id="at-a2" role="tabpanel"><span class="rb">A2</span><h3>GLPI</h3><p class="meta">Atelier de formation · H3 Hitema</p>
     <p class="goal">Déployer GLPI pour l'inventaire du parc et la gestion des tickets, l'outil que j'utilise aussi en alternance.</p>
     <div class="tcols"><div><h4>Environnement</h4><p>Serveur Linux avec une base MariaDB, puis GLPI pour suivre le matériel et traiter les demandes des utilisateurs par ticket.</p></div>
       <div><h4>Outils</h4><div class="chips"><span class="chip">GLPI</span><span class="chip">Linux</span><span class="chip">MariaDB</span></div>
-        <h4 style="margin-top:22px">Compétences</h4><div class="chips"><span class="chip b">B1.1 · Gérer le patrimoine informatique</span><span class="chip b">B1.2 · Répondre aux incidents</span><span class="chip b">B1.5 · Mettre à disposition un service</span></div></div></div></div>
+        <h4 style="margin-top:22px">Compétences</h4><div class="chips"><span class="chip b">B1.1 · Gérer le patrimoine informatique</span><span class="chip b">B1.2 · Répondre aux incidents</span><span class="chip b">B1.5 · Mettre à disposition un service</span></div></div></div><figure class="schema"><svg viewBox="0 0 760 250" role="img" aria-label="cycle de vie d'un ticket GLPI"><defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8FA3CF"/></marker></defs><rect class="bx" x="20" y="30" width="165" height="54" rx="10"/><text class="t1" x="102" y="51">Nouveau</text><text class="t2" x="102" y="68">demande créée</text><path class="ln arr" marker-end="url(#ah2)" d="M185 57H199"/><rect class="ba" x="205" y="30" width="165" height="54" rx="10"/><text class="t1 ti" x="287" y="51">En cours</text><text class="t2 ti" x="287" y="68">technicien attribué</text><path class="ln arr" marker-end="url(#ah2)" d="M370 57H384"/><rect class="bx" x="390" y="30" width="165" height="54" rx="10"/><text class="t1" x="472" y="51">Résolu</text><text class="t2" x="472" y="68">solution proposée</text><path class="ln arr" marker-end="url(#ah2)" d="M555 57H569"/><rect class="bx" x="575" y="30" width="165" height="54" rx="10"/><text class="t1" x="657" y="51">Clos</text><text class="t2" x="657" y="68">ticket fermé</text><rect class="bx" x="20" y="150" width="300" height="70" rx="10"/><text class="t1" x="170" y="179">Inventaire du parc</text><text class="t2" x="170" y="196">postes, écrans, téléphones</text><rect class="bx" x="440" y="150" width="300" height="70" rx="10"/><text class="t1" x="590" y="179">Utilisateurs et profils</text><text class="t2" x="590" y="196">qui demande, qui traite</text><path class="ln dash" d="M170 84V150"/><path class="ln dash" d="M580 84V150"/><text class="t2" x="380" y="243">base MariaDB · serveur Linux</text></svg><figcaption>Schéma de principe · cycle de vie d'un ticket GLPI</figcaption></figure></div>
   <div class="tpanel" id="at-a3" role="tabpanel"><span class="rb">A3</span><h3>Cybersécurité</h3><p class="meta">Atelier de formation · H3 Hitema</p>
     <p class="goal">Appliquer les bases de la sécurité à un réseau de test : pare-feu, analyse de trames, hachage et chiffrement.</p>
     <div class="tcols"><div><h4>Environnement</h4><p>Règles de pare-feu sur un réseau de test, capture et analyse des trames ARP et ICMP avec Wireshark, hachage MD5, chiffrements de César et de Vigenère.</p></div>
       <div><h4>Outils</h4><div class="chips"><span class="chip">Pare-feu</span><span class="chip">Wireshark</span><span class="chip">MD5</span></div>
-        <h4 style="margin-top:22px">Compétences</h4><div class="chips"><span class="chip b">B1.1 · Gérer le patrimoine informatique</span><span class="chip b">B1.5 · Mettre à disposition un service</span></div></div></div></div>
+        <h4 style="margin-top:22px">Compétences</h4><div class="chips"><span class="chip b">B1.1 · Gérer le patrimoine informatique</span><span class="chip b">B1.5 · Mettre à disposition un service</span></div></div></div><figure class="schema"><svg viewBox="0 0 760 250" role="img" aria-label="filtrage et analyse de trames"><defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8FA3CF"/></marker></defs><rect class="bx" x="20" y="70" width="190" height="90" rx="10"/><text class="t1" x="115" y="109">Réseau de test</text><text class="t2" x="115" y="126">postes clients</text><rect class="ba" x="285" y="60" width="190" height="110" rx="10"/><text class="t1 ti" x="380" y="109">Pare-feu</text><text class="t2 ti" x="380" y="126">règles : autoriser / bloquer</text><rect class="bx" x="550" y="70" width="190" height="90" rx="10"/><text class="t1" x="645" y="109">Internet</text><text class="t2" x="645" y="126">réseau externe</text><path class="ln arr" marker-end="url(#ah3)" d="M210 115H285"/><path class="ln arr" marker-end="url(#ah3)" d="M475 115H550"/><path class="ln dash" d="M115 160V200"/><rect class="bs" x="30" y="200" width="170" height="40" rx="10"/><text class="t1" x="115" y="214">Wireshark</text><text class="t2" x="115" y="231">capture ARP · ICMP</text><rect class="bs" x="500" y="196" width="240" height="44" rx="10"/><text class="t1" x="620" y="214" style="font-size:12.5px">Notions vues</text><text class="t2" x="620" y="231">hachage MD5 · César · Vigenère</text></svg><figcaption>Schéma de principe · filtrage et analyse de trames</figcaption></figure></div>
   <div class="tpanel" id="at-a4" role="tabpanel"><span class="rb">A4</span><h3>Cisco</h3><p class="meta">Atelier de formation · H3 Hitema</p>
     <p class="goal">Configurer des commutateurs et des routeurs Cisco : VLAN et routage, sous Packet Tracer ou en baie.</p>
     <div class="tcols"><div><h4>Environnement</h4><p>Commutateurs et routeurs Cisco, simulés dans Packet Tracer ou en baie : création de VLAN pour séparer les réseaux, puis routage entre eux.</p></div>
       <div><h4>Outils</h4><div class="chips"><span class="chip">Cisco</span><span class="chip">Packet Tracer</span><span class="chip">VLAN</span></div>
-        <h4 style="margin-top:22px">Compétences</h4><div class="chips"><span class="chip b">B1.1 · Gérer le patrimoine informatique</span><span class="chip b">B1.5 · Mettre à disposition un service</span></div></div></div></div>
+        <h4 style="margin-top:22px">Compétences</h4><div class="chips"><span class="chip b">B1.1 · Gérer le patrimoine informatique</span><span class="chip b">B1.5 · Mettre à disposition un service</span></div></div></div><figure class="schema"><svg viewBox="0 0 760 250" role="img" aria-label="VLAN et routage"><defs><marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8FA3CF"/></marker></defs><rect class="ba" x="290" y="10" width="180" height="48" rx="10"/><text class="t1 ti" x="380" y="28">Routeur</text><text class="t2 ti" x="380" y="45">routage entre VLAN</text><path class="ln" d="M380 58V92"/><text class="t2" x="392" y="80" style="text-anchor:start">trunk 802.1Q</text><rect class="bx" x="250" y="92" width="260" height="46" rx="10"/><text class="t1" x="380" y="109">Commutateur</text><text class="t2" x="380" y="126">ports affectés aux VLAN</text><path class="ln" d="M300 138V170M200 170H300M460 138V170M460 170H560"/><rect class="bs" x="60" y="170" width="280" height="66" rx="10"/><text class="t1" x="200" y="197">VLAN A</text><text class="t2" x="200" y="214">exemple : un service</text><rect class="bs" x="420" y="170" width="280" height="66" rx="10"/><text class="t1" x="560" y="197">VLAN B</text><text class="t2" x="560" y="214">exemple : un autre service</text></svg><figcaption>Schéma de principe · VLAN et routage</figcaption></figure></div>
 </div></section>
 
 <!-- 08 E5 -->
 <section id="e5"><div class="wrap">
   <div class="head"><div class="shead" data-n="08"><span class="num">08</span><h2>Épreuve E5 : mes réalisations</h2></div>
     <p class="lead">Chaque réalisation du tableau de synthèse, avec les compétences du bloc 1 qu'elle met en œuvre.</p></div>
+  <div class="rfilter" role="group" aria-label="Filtrer les réalisations par compétence"><button type="button" class="on" data-f="all">Toutes</button><button type="button" data-f="0">B1.1</button><button type="button" data-f="1">B1.2</button><button type="button" data-f="2">B1.3</button><button type="button" data-f="3">B1.4</button><button type="button" data-f="4">B1.5</button><button type="button" data-f="5">B1.6</button><span class="rcount" aria-live="polite"></span></div>
   <div id="reals"></div>
 </div></section>
 
@@ -1097,7 +1148,6 @@ Portfolio : <a href="https://alexandrebenetti07.github.io">https://alexandrebene
     <div class="card cert"><div><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span class="tag">Analyse de risque · ANSSI</span><h3>MOOC EBIOS Risk Manager</h3><p class="meta">Club EBIOS · méthode de l'ANSSI</p><p>La méthode de l'ANSSI pour identifier et traiter les risques numériques d'une organisation.</p></div><span class="st">MOOC</span></div>
     <div class="card cert"><div><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span class="tag">Données personnelles · CNIL</span><h3>L'atelier RGPD</h3><p class="meta">MOOC de la CNIL</p><p>Les obligations des organisations sur les données personnelles et le rôle de la CNIL.</p></div><span class="st">MOOC</span></div>
   </div>
-  <p class="src-note">D'autres certifications viendront s'ajouter ici.</p>
 </div></section>
 
 <!-- 14 LEXIQUE -->
@@ -1106,10 +1156,10 @@ Portfolio : <a href="https://alexandrebenetti07.github.io">https://alexandrebene
     <p class="lead">Les termes techniques de ce portfolio, expliqués simplement.</p></div>
   <div class="lx-search"><label for="lxq">Chercher un terme</label><input id="lxq" type="search" placeholder="DHCP, VLAN, phishing…" autocomplete="off"></div>
   <p class="lx-none" id="lxnone" hidden>Aucun terme ne correspond.</p>
-  <div class="lx-cat"><h3 class="sub-h">Réseau</h3><div class="lx-grid"><div class="lx"><b>Adresse IP</b><p>Numéro qui identifie un appareil sur un réseau.</p></div><div class="lx"><b>Adresse MAC</b><p>Identifiant unique de la carte réseau d'un appareil.</p></div><div class="lx"><b>DHCP</b><p>Service qui donne automatiquement à chaque appareil une adresse IP et ses réglages réseau.</p></div><div class="lx"><b>DNS</b><p>Service qui traduit un nom de domaine en adresse IP.</p></div><div class="lx"><b>VLAN</b><p>Réseau virtuel qui sépare logiquement des appareils branchés sur la même infrastructure.</p></div><div class="lx"><b>Routage</b><p>Acheminement des paquets d'un réseau à un autre, assuré par un routeur.</p></div><div class="lx"><b>Commutateur (switch)</b><p>Équipement qui relie entre eux les appareils d'un même réseau local.</p></div><div class="lx"><b>ARP</b><p>Protocole qui retrouve l'adresse MAC correspondant à une adresse IP sur le réseau local.</p></div><div class="lx"><b>ICMP et ping</b><p>Protocole de contrôle du réseau. Le ping l'utilise pour vérifier qu'une machine répond.</p></div><div class="lx"><b>Modèle OSI</b><p>Modèle en 7 couches qui décrit le fonctionnement d'un réseau, du câble jusqu'à l'application.</p></div><div class="lx"><b>Brassage</b><p>Raccordement, dans une baie, des prises murales aux équipements réseau avec des cordons.</p></div><div class="lx"><b>Baie</b><p>Armoire qui regroupe les équipements réseau : commutateurs, panneaux de brassage, onduleurs.</p></div><div class="lx"><b>Téléphonie IP</b><p>Téléphonie qui passe par le réseau informatique plutôt que par une ligne classique.</p></div><div class="lx"><b>Borne Wi-Fi</b><p>Point d'accès qui diffuse le réseau sans fil.</p></div></div></div>
-  <div class="lx-cat"><h3 class="sub-h">Systèmes et virtualisation</h3><div class="lx-grid"><div class="lx"><b>Active Directory</b><p>Annuaire de Microsoft qui centralise les comptes, les groupes et les ordinateurs d'un domaine.</p></div><div class="lx"><b>Contrôleur de domaine</b><p>Serveur qui héberge Active Directory et vérifie l'identité des utilisateurs.</p></div><div class="lx"><b>Unité d'organisation</b><p>Conteneur de l'annuaire qui sert à ranger les comptes et à leur appliquer des règles.</p></div><div class="lx"><b>GPO</b><p>Stratégie de groupe : règles appliquées automatiquement aux utilisateurs ou aux postes d'un domaine.</p></div><div class="lx"><b>Master</b><p>Image système de référence, déployée ensuite sur plusieurs postes pour les installer à l'identique.</p></div><div class="lx"><b>Client léger</b><p>Poste simplifié qui fait tourner ses applications sur un serveur distant.</p></div><div class="lx"><b>Onduleur (UPS)</b><p>Appareil à batterie qui maintient l'alimentation des équipements en cas de coupure électrique.</p></div><div class="lx"><b>Machine virtuelle</b><p>Ordinateur complet simulé par un logiciel, avec son propre système.</p></div><div class="lx"><b>VirtualBox</b><p>Logiciel gratuit pour créer et faire tourner des machines virtuelles.</p></div></div></div>
-  <div class="lx-cat"><h3 class="sub-h">Support</h3><div class="lx-grid"><div class="lx"><b>GLPI</b><p>Logiciel libre qui centralise les tickets du support et l'inventaire du parc.</p></div><div class="lx"><b>Ticket</b><p>Demande ou incident enregistré pour être suivi jusqu'à sa résolution.</p></div><div class="lx"><b>Parc informatique</b><p>Ensemble du matériel et des logiciels d'une organisation.</p></div><div class="lx"><b>Pilote</b><p>Logiciel qui permet au système de faire fonctionner un matériel.</p></div></div></div>
-  <div class="lx-cat"><h3 class="sub-h">Cybersécurité</h3><div class="lx-grid"><div class="lx"><b>Phishing (hameçonnage)</b><p>Faux message ou faux site qui pousse la victime à donner ses identifiants ou à cliquer.</p></div><div class="lx"><b>Pare-feu</b><p>Filtre qui autorise ou bloque le trafic réseau selon des règles.</p></div><div class="lx"><b>Hachage</b><p>Calcul qui transforme une donnée en une empreinte de taille fixe, qu'on ne peut pas inverser. MD5 en est un exemple, aujourd'hui jugé trop faible.</p></div><div class="lx"><b>Chiffrement</b><p>Transformation d'un message pour qu'il ne soit lisible qu'avec la bonne clé.</p></div><div class="lx"><b>Wireshark</b><p>Logiciel qui capture et affiche les trames qui passent sur un réseau.</p></div><div class="lx"><b>Double authentification</b><p>Connexion qui demande une deuxième preuve en plus du mot de passe.</p></div><div class="lx"><b>ANSSI</b><p>Agence nationale de la sécurité des systèmes d'information.</p></div><div class="lx"><b>CERT-FR</b><p>Centre gouvernemental de veille, d'alerte et de réponse aux attaques informatiques.</p></div><div class="lx"><b>CNIL</b><p>Autorité française chargée de la protection des données personnelles.</p></div><div class="lx"><b>RGPD</b><p>Règlement européen qui encadre le traitement des données personnelles.</p></div><div class="lx"><b>EBIOS Risk Manager</b><p>Méthode de l'ANSSI pour analyser les risques numériques d'une organisation.</p></div></div></div>
+  <details class="lx-cat" open><summary><h3 class="sub-h">Réseau</h3><span class="lx-n"></span></summary><div class="lx-grid"><div class="lx"><b>Adresse IP</b><p>Numéro qui identifie un appareil sur un réseau.</p></div><div class="lx"><b>Adresse MAC</b><p>Identifiant unique de la carte réseau d'un appareil.</p></div><div class="lx"><b>DHCP</b><p>Service qui donne automatiquement à chaque appareil une adresse IP et ses réglages réseau.</p></div><div class="lx"><b>DNS</b><p>Service qui traduit un nom de domaine en adresse IP.</p></div><div class="lx"><b>VLAN</b><p>Réseau virtuel qui sépare logiquement des appareils branchés sur la même infrastructure.</p></div><div class="lx"><b>Routage</b><p>Acheminement des paquets d'un réseau à un autre, assuré par un routeur.</p></div><div class="lx"><b>Commutateur (switch)</b><p>Équipement qui relie entre eux les appareils d'un même réseau local.</p></div><div class="lx"><b>ARP</b><p>Protocole qui retrouve l'adresse MAC correspondant à une adresse IP sur le réseau local.</p></div><div class="lx"><b>ICMP et ping</b><p>Protocole de contrôle du réseau. Le ping l'utilise pour vérifier qu'une machine répond.</p></div><div class="lx"><b>Modèle OSI</b><p>Modèle en 7 couches qui décrit le fonctionnement d'un réseau, du câble jusqu'à l'application.</p></div><div class="lx"><b>Brassage</b><p>Raccordement, dans une baie, des prises murales aux équipements réseau avec des cordons.</p></div><div class="lx"><b>Baie</b><p>Armoire qui regroupe les équipements réseau : commutateurs, panneaux de brassage, onduleurs.</p></div><div class="lx"><b>Téléphonie IP</b><p>Téléphonie qui passe par le réseau informatique plutôt que par une ligne classique.</p></div><div class="lx"><b>Borne Wi-Fi</b><p>Point d'accès qui diffuse le réseau sans fil.</p></div></div></details>
+  <details class="lx-cat"><summary><h3 class="sub-h">Systèmes et virtualisation</h3><span class="lx-n"></span></summary><div class="lx-grid"><div class="lx"><b>Active Directory</b><p>Annuaire de Microsoft qui centralise les comptes, les groupes et les ordinateurs d'un domaine.</p></div><div class="lx"><b>Contrôleur de domaine</b><p>Serveur qui héberge Active Directory et vérifie l'identité des utilisateurs.</p></div><div class="lx"><b>Unité d'organisation</b><p>Conteneur de l'annuaire qui sert à ranger les comptes et à leur appliquer des règles.</p></div><div class="lx"><b>GPO</b><p>Stratégie de groupe : règles appliquées automatiquement aux utilisateurs ou aux postes d'un domaine.</p></div><div class="lx"><b>Master</b><p>Image système de référence, déployée ensuite sur plusieurs postes pour les installer à l'identique.</p></div><div class="lx"><b>Client léger</b><p>Poste simplifié qui fait tourner ses applications sur un serveur distant.</p></div><div class="lx"><b>Onduleur (UPS)</b><p>Appareil à batterie qui maintient l'alimentation des équipements en cas de coupure électrique.</p></div><div class="lx"><b>Machine virtuelle</b><p>Ordinateur complet simulé par un logiciel, avec son propre système.</p></div><div class="lx"><b>VirtualBox</b><p>Logiciel gratuit pour créer et faire tourner des machines virtuelles.</p></div></div></details>
+  <details class="lx-cat"><summary><h3 class="sub-h">Support</h3><span class="lx-n"></span></summary><div class="lx-grid"><div class="lx"><b>GLPI</b><p>Logiciel libre qui centralise les tickets du support et l'inventaire du parc.</p></div><div class="lx"><b>Ticket</b><p>Demande ou incident enregistré pour être suivi jusqu'à sa résolution.</p></div><div class="lx"><b>Parc informatique</b><p>Ensemble du matériel et des logiciels d'une organisation.</p></div><div class="lx"><b>Pilote</b><p>Logiciel qui permet au système de faire fonctionner un matériel.</p></div></div></details>
+  <details class="lx-cat"><summary><h3 class="sub-h">Cybersécurité</h3><span class="lx-n"></span></summary><div class="lx-grid"><div class="lx"><b>Phishing (hameçonnage)</b><p>Faux message ou faux site qui pousse la victime à donner ses identifiants ou à cliquer.</p></div><div class="lx"><b>Pare-feu</b><p>Filtre qui autorise ou bloque le trafic réseau selon des règles.</p></div><div class="lx"><b>Hachage</b><p>Calcul qui transforme une donnée en une empreinte de taille fixe, qu'on ne peut pas inverser. MD5 en est un exemple, aujourd'hui jugé trop faible.</p></div><div class="lx"><b>Chiffrement</b><p>Transformation d'un message pour qu'il ne soit lisible qu'avec la bonne clé.</p></div><div class="lx"><b>Wireshark</b><p>Logiciel qui capture et affiche les trames qui passent sur un réseau.</p></div><div class="lx"><b>Double authentification</b><p>Connexion qui demande une deuxième preuve en plus du mot de passe.</p></div><div class="lx"><b>ANSSI</b><p>Agence nationale de la sécurité des systèmes d'information.</p></div><div class="lx"><b>CERT-FR</b><p>Centre gouvernemental de veille, d'alerte et de réponse aux attaques informatiques.</p></div><div class="lx"><b>CNIL</b><p>Autorité française chargée de la protection des données personnelles.</p></div><div class="lx"><b>RGPD</b><p>Règlement européen qui encadre le traitement des données personnelles.</p></div><div class="lx"><b>EBIOS Risk Manager</b><p>Méthode de l'ANSSI pour analyser les risques numériques d'une organisation.</p></div></div></details>
 
 </div></section>
 
@@ -1397,12 +1447,24 @@ count();
 const esc=x=>String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
 function buildCards(){
   const box=document.getElementById("reals"),map=document.getElementById("compmap");if(!box||!map)return;
-  let html="",open=false,n=0;const proof=[[],[],[],[],[],[]];
+  let html="",open=false,n=0,grp="";const proof=[[],[],[],[],[],[]];
+  function linkFor(t,g){
+    let h=null,lab="";
+    if(/Active Directory/i.test(t)){h="at-a1";lab="Voir l'atelier A1";}
+    else if(/GLPI/i.test(t)&&!/parc/i.test(t)){h="at-a2";lab="Voir l'atelier A2";}
+    else if(/pare-feu|Wireshark|hachage|chiffrement/i.test(t)){h="at-a3";lab="Voir l'atelier A3";}
+    else if(/Cisco/i.test(t)){h="at-a4";lab="Voir l'atelier A4";}
+    else if(/^Veille/i.test(t)){h="#veille";lab="Voir la veille";}
+    else if(/première année|1re/i.test(g)){h="#role";lab="Voir les missions du stage";}
+    else if(/seconde année|2e/i.test(g)){h="#role";lab="Voir mon rôle";}
+    if(!h)return "";
+    return h[0]==="#"?'<a class="rlink" href="'+h+'">'+lab+' →</a>':'<a class="rlink" href="#ateliers" data-tab="'+h+'">'+lab+' →</a>';
+  }
   rows.forEach(r=>{
-    if(r[0]==="g"){if(open)html+="</div>";html+='<h3 class="sub-h">'+esc(r[1])+'</h3><div class="grid g4">';open=true;return;}
+    if(r[0]==="g"){if(open)html+="</div>";grp=r[1];html+='<h3 class="sub-h">'+esc(r[1])+'</h3><div class="grid g4">';open=true;return;}
     n++;r[1].forEach(i=>proof[i].push(n));
-    html+='<div class="card rcard"><span class="rb">R'+n+'</span><h3>'+esc(r[0])+'</h3>'+(r[2]?'<p class="meta">'+esc(r[2])+'</p>':'')+(r[3]?'<p>'+esc(r[3])+'</p>':'')+
-      '<ul class="dia">'+(r[1].length?r[1].map(i=>'<li>B1.'+(i+1)+' · '+esc(COMP[i])+'</li>').join(""):'<li>Compétences à préciser</li>')+'</ul></div>';
+    html+='<div class="card rcard" data-c="'+r[1].join(" ")+'"><span class="rb">R'+n+'</span><h3>'+esc(r[0])+'</h3>'+(r[2]?'<p class="meta">'+esc(r[2])+'</p>':'')+(r[3]?'<p>'+esc(r[3])+'</p>':'')+
+      linkFor(r[0],grp)+'<ul class="dia">'+(r[1].length?r[1].map(i=>'<li>B1.'+(i+1)+' · '+esc(COMP[i])+'</li>').join(""):'<li>Compétences à préciser</li>')+'</ul></div>';
   });
   if(open)html+="</div>";
   box.innerHTML=html;
@@ -1411,21 +1473,35 @@ function buildCards(){
     SUBS[i].map((s,j)=>'<div class="sk"><span>'+(i+1)+'.'+(j+1)+' · '+esc(s)+'</span></div>').join("")+'</div>').join("");
 }
 buildCards();
+(function(){
+  const bar=document.querySelector(".rfilter");if(!bar)return;const cnt=bar.querySelector(".rcount");
+  function apply(f){bar.querySelectorAll("button").forEach(b=>{const on=b.dataset.f===f;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
+    let n=0;document.querySelectorAll("#reals .rcard").forEach(c=>{const ok=f==="all"||(" "+c.dataset.c+" ").includes(" "+f+" ");c.hidden=!ok;if(ok)n++;});
+    document.querySelectorAll("#reals .grid").forEach(g=>{const vis=[...g.children].some(c=>!c.hidden);g.hidden=!vis;const h=g.previousElementSibling;if(h&&h.matches("h3"))h.hidden=!vis;});
+    cnt.textContent=f==="all"?n+" réalisations":n?n+" réalisation"+(n>1?"s":"")+" · "+COMP[+f]:"Aucune réalisation pour l'instant · "+COMP[+f];}
+  bar.querySelectorAll("button[data-f]").forEach(b=>{if(b.dataset.f==="all")return;const n=document.querySelectorAll('#reals .rcard').length&&[...document.querySelectorAll('#reals .rcard')].filter(c=>(" "+c.dataset.c+" ").includes(" "+b.dataset.f+" ")).length;
+    if(!n){b.disabled=true;b.title="Aucune réalisation pour l'instant";b.insertAdjacentHTML("beforeend",'<small>à venir</small>');}});
+  bar.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.disabled)apply(b.dataset.f);});
+  apply("all");
+})();
 
 /* onglets des ateliers */
 (function(){
   const tabs=[...document.querySelectorAll(".tab")];
   function show(t){tabs.forEach(b=>{const on=b===t;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);document.getElementById(b.getAttribute("aria-controls")).hidden=!on;});}
   tabs.forEach(b=>b.addEventListener("click",()=>show(b)));
+  tabs.forEach((b,i)=>b.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;e.preventDefault();const t=tabs[(i+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length];show(t);t.focus();}));
+  document.addEventListener("click",e=>{const a=e.target.closest("a[data-tab]");if(!a||document.body.classList.contains("editing"))return;const t=tabs.find(b=>b.getAttribute("aria-controls")===a.dataset.tab);if(t)show(t);});
   if(tabs[0])show(tabs[0]);
 })();
 
 /* lexique : recherche */
+document.querySelectorAll(".lx-cat").forEach(c=>{const n=c.querySelectorAll(".lx").length,e=c.querySelector(".lx-n");if(e)e.textContent=n+" termes";});
 (function(){
   const q=document.getElementById("lxq");if(!q)return;
   const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
   q.addEventListener("input",()=>{const v=norm(q.value.trim());let any=false;
-    document.querySelectorAll(".lx-cat").forEach(cat=>{let k=0;cat.querySelectorAll(".lx").forEach(c=>{const ok=!v||norm(c.textContent).includes(v);c.hidden=!ok;if(ok)k++;});cat.hidden=!k;if(k)any=true;});
+    document.querySelectorAll(".lx-cat").forEach((cat,i)=>{let k=0;cat.querySelectorAll(".lx").forEach(c=>{const ok=!v||norm(c.textContent).includes(v);c.hidden=!ok;if(ok)k++;});cat.hidden=!k;if(k)any=true;cat.open=v?!!k:i===0;});
     document.getElementById("lxnone").hidden=any;});
 })();
 
@@ -1577,7 +1653,7 @@ if(FX)try{
     let html="",i=0;
     function out(txt,cl){html+=(cl?'<span class="'+cl+'">':'')+esc(txt)+(cl?'</span>':'')+"\n";pre.innerHTML=html;pre.scrollTop=pre.scrollHeight;}
     function line(){
-      if(i>=L.length){out("Tape une commande ou clique :","hint");row.hidden=false;chips.hidden=false;return;}
+      if(i>=L.length){out("Tape une commande ou clique :","hint");return;}
       const [p,txt,cl]=L[i++];
       if(!p){html+='<span class="'+cl+'">'+esc(txt)+'</span>\n';pre.innerHTML=html+'<span class="cur"></span>';setTimeout(line,160);return;}
       let k=0;const base=html+'<span class="pr">'+p+'</span>';
@@ -1585,6 +1661,7 @@ if(FX)try{
         if(k<txt.length)setTimeout(type,22+Math.random()*26);else{html=base+esc(txt)+"\n";setTimeout(line,200);}})();
     }
     pre.innerHTML='<span class="pr">$ </span><span class="cur"></span>';
+    row.hidden=false;chips.hidden=false;
     const start=()=>{if(document.documentElement.classList.contains("booting")){setTimeout(start,200);return;}setTimeout(line,500);};
     const tio=new IntersectionObserver(es=>{if(es[0].isIntersecting){tio.disconnect();start();}},{threshold:.4});tio.observe(t);
     /* commandes */
@@ -1737,7 +1814,12 @@ document.getElementById("save").addEventListener("click",()=>{
   root.classList.remove("fx","nofx","booting");if(!root.className)root.removeAttribute("class");
   root.querySelectorAll(".rv,.stg,.shown,.hs").forEach(el=>{el.classList.remove("rv","in","stg","shown","hs");if(!el.className)el.removeAttribute("class");});
   root.querySelectorAll(".tpanel").forEach(p=>p.removeAttribute("hidden"));
-  root.querySelectorAll(".lx,.lx-cat").forEach(p=>p.removeAttribute("hidden"));root.querySelector("#lxnone").hidden=true;
+  root.querySelectorAll(".lx,.lx-cat").forEach(p=>p.removeAttribute("hidden"));
+  root.querySelectorAll("details.lx-cat").forEach((d,i)=>{if(i===0)d.setAttribute("open","");else d.removeAttribute("open");});
+  root.querySelectorAll(".lx-n,.rcount").forEach(e=>e.textContent="");
+  root.querySelectorAll(".tab").forEach((b,i)=>{b.classList.toggle("on",i===0);b.setAttribute("aria-selected",i===0?"true":"false");});
+  root.querySelectorAll(".rfilter button small").forEach(e=>e.remove());root.querySelectorAll(".rfilter button").forEach(b=>{b.removeAttribute("disabled");b.removeAttribute("title");});
+  root.querySelectorAll(".rfilter button").forEach((b,i)=>{b.className=i===0?"on":"";if(!b.className)b.removeAttribute("class");b.removeAttribute("aria-pressed");});root.querySelector("#lxnone").hidden=true;
   root.querySelectorAll("[style]").forEach(el=>{["--py","--j","transform","--hs-h","--hs-x","--hs-p"].forEach(k=>el.style.removeProperty(k));if(!el.getAttribute("style"))el.removeAttribute("style");});
   root.querySelectorAll(".chip.b[title]").forEach(el=>el.removeAttribute("title"));
   root.querySelectorAll("nav a").forEach(a=>{a.classList.remove("on");if(!a.className)a.removeAttribute("class");a.removeAttribute("aria-current");});
