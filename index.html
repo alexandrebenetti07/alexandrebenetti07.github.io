@@ -715,6 +715,14 @@ section.dark .tab.on,.tab.on{background:var(--ink);color:#fff;border-color:var(-
 .rfilter button small{font:500 10.5px/1 var(--mono);margin-left:6px;color:inherit;opacity:.8}
 @media (max-width:700px){.schema{overflow-x:auto;padding:14px}.schema svg{min-width:640px}.schema figcaption::after{content:" · faire glisser →"}}
 @media (max-width:900px){.head{padding-top:12px}}
+
+/* ---------- la DSITN en détail ---------- */
+.dsi-kpis{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);margin:0 0 30px}
+.dsi-kpis .fact+.fact{padding-left:20px;border-left:1px solid var(--line)}
+.dsi h3{font-size:17px}
+.dsi p{font-size:14.5px}
+.mine{display:inline-block;margin:-2px 0 10px;font:600 11px/1 var(--mono);letter-spacing:.04em;color:#0F6E56;background:#E3F5EE;border-radius:999px;padding:5px 9px}
+@media (max-width:900px){.dsi-kpis{grid-template-columns:repeat(2,1fr)}.dsi-kpis .fact:nth-child(3){border-left:0;padding-left:0}.dsi-kpis .fact:nth-child(n+3){border-top:1px solid var(--line);margin-top:16px}}
 </style>
 </head>
 <body>
@@ -933,12 +941,16 @@ Portfolio : <a href="https://alexandrebenetti07.github.io">https://alexandrebene
       <p>Elle gère le parc informatique, la téléphonie et le réseau des sites municipaux. J'y travaille en alternance, au service des agents.</p>
     </div>
   </div>
-  <h3 class="sub-h">Ce que gère la DSITN</h3>
-  <div class="grid g3">
-    <div class="card stat"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><b>Parc</b><p>Postes, écrans et clients légers des agents de la Ville, suivis dans GLPI.</p></div>
-    <div class="card stat"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><b>Téléphonie</b><p>Téléphones des agents, dont la téléphonie IP installée sur les sites.</p></div>
-    <div class="card stat"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-2.5h14V17"/></svg></span><b>Réseau</b><p>Raccordement et Wi-Fi des sites municipaux : médiathèque, crèches, écoles.</p></div>
+  <h3 class="sub-h">Ce que fait la DSITN</h3>
+  <p class="lead" style="margin:-6px 0 22px">Une direction ressource au service de toutes les directions de la Ville : elle accompagne le développement du numérique, maintient l'infrastructure informatique en état de fonctionnement et pilote la cybersécurité.</p>
+  <div class="dsi-kpis">
+    <div class="fact"><b>31</b><span>agents à la DSITN</span></div>
+    <div class="fact"><b>1 600</b><span>postes de travail gérés</span></div>
+    <div class="fact"><b>2 500</b><span>agents accompagnés</span></div>
+    <div class="fact"><b>8 595</b><span>tickets d'assistance en 2023</span></div>
   </div>
+  <div class="grid g4 dsi-grid"><div class="card dsi"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><h3>Parc et postes de travail</h3><span class="mine">Mon périmètre</span><p>Fourniture des équipements numériques aux élus, aux agents et aux écoles, avec leur maintien en condition opérationnelle. Modernisation des postes de travail, et 280 ordinateurs reconditionnés.</p></div><div class="card dsi"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span><h3>Assistance aux utilisateurs</h3><span class="mine">Mon périmètre</span><p>Assistance informatique pour les agents de la Ville : 8 595 tickets ouverts en 2023.</p></div><div class="card dsi"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-2.5h14V17"/></svg></span><h3>Réseaux et télécommunications</h3><span class="mine">Mon périmètre</span><p>Réseau et téléphonie des sites municipaux. Tous les sites de la Ville ont été raccordés à la fibre optique.</p></div><div class="card dsi"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Cybersécurité</h3><p>Sensibilisation des agents à la cybersécurité et passage à la double authentification. Stratégie d'homologation de sécurité des téléservices, et bonnes pratiques de la PSSI.</p></div><div class="card dsi"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><h3>Applications métiers</h3><p>Nouveaux projets et évolutions des logiciels de toutes les directions : gestion financière (SIGF), ressources humaines (SIRH), signature électronique, intranet.</p></div><div class="card dsi"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span><h3>Services numériques aux habitants</h3><p>Site internet de la Ville, téléservices et portail famille : 83 % des recettes sont payées en ligne.</p></div><div class="card dsi"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><h3>Données et cartographie</h3><p>Référentiels géographiques, services cartographiques (SIG), contrôle qualité des données, open data et outils décisionnels.</p></div><div class="card dsi"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></span><h3>Écoles numériques</h3><p>Plan pour un environnement numérique des écoles de Nanterre (2E2N) et espace numérique pour les écoles et les centres de loisirs. 100 % des groupes scolaires sont raccordés à la fibre.</p></div></div>
+  <p class="src-note">Sources : <a href="https://www.nanterre.fr/fileadmin/mediatheque/Actualites-agendas/kiosque/Documents_en_ligne/2024/BD_Rapport_d_activite_Nanterre_2024_web_pap.pdf" target="_blank" rel="noopener">rapport d'activité 2024 des services de la Ville de Nanterre</a> (pages DSITN, bilan 2023) · <a href="https://recrutement-nanterre.gestmax.fr/594/1/chef-de-projet-systemes-d-information-f-h" target="_blank" rel="noopener">offre d'emploi de la DSITN, décembre 2025</a> (postes gérés, agents accompagnés). « Mon périmètre » : les domaines où j'interviens.</p>
 </div></section>
 
 <!-- 06 ÉCOLE -->
@@ -1515,11 +1527,11 @@ document.documentElement.classList.add(FX?"fx":"nofx");
 const ORIG=new Map();
 function countUp(b){
   if(document.body.classList.contains("editing"))return;
-  const t=b.textContent,m=t.match(/^(\D*?)(\d+)(.*)$/);if(!m)return;
+  const t=b.textContent,m=t.match(/^(\D*?)(\d[\d\s]*\d|\d)(.*)$/);if(!m)return;const sp=/\s/.test(m[2]);m[2]=m[2].replace(/\s/g,"");const fmt=v=>sp?String(v).replace(/\B(?=(\d{3})+(?!\d))/g," "):v;
   ORIG.set(b,t);const n=+m[2],dur=850;let t0=null;
   const step=now=>{if(t0===null)t0=now;const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(2,-10*p);
     if(p>=1||document.body.classList.contains("editing")){b.textContent=t;ORIG.delete(b);return;}
-    b.textContent=m[1]+Math.round(n*e)+m[3];requestAnimationFrame(step);};
+    b.textContent=m[1]+fmt(Math.round(n*e))+m[3];requestAnimationFrame(step);};
   requestAnimationFrame(step);
 }
 function finishFx(){
